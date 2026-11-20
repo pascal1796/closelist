@@ -26,6 +26,10 @@ client for the same month and verify that each checklist shows its own items.
 Client alias and month must be unique together. Blank item labels and non-HTTPS
 portal links are rejected.
 
+Use **Mark received** on a saved checklist item to reduce its outstanding count.
+When the count reaches zero, the checklist is **Completed**. Use **Undo receipt**
+to make an item outstanding again. Both actions persist after reload.
+
 Saved checklists use IndexedDB in the current browser profile and origin.
 Verify reloads at the same local URL. Clearing site data removes saved
 checklists.

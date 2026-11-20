@@ -1,8 +1,9 @@
-import { ArrowUpRight, ClipboardCheck, FileText, FolderOpen, HardDrive } from 'lucide-react'
+import { ClipboardCheck, FileText, FolderOpen, HardDrive } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { sampleClose } from './demo/sampleClose'
 import type { Checklist } from './domain/checklist'
 import ChecklistForm from './features/ChecklistForm'
+import SavedChecklist from './features/SavedChecklist'
 import { loadChecklists } from './storage/checklists'
 
 function App() {
@@ -11,6 +12,10 @@ function App() {
   const [loadFailed, setLoadFailed] = useState(false)
   const { client, period, periodLabel, items } = sampleClose
   const outstandingCount = items.filter((item) => item.receivedAt === null).length
+
+  function updateChecklist(updated: Checklist) {
+    setChecklists((saved) => saved.map((checklist) => checklist.id === updated.id ? updated : checklist))
+  }
 
   useEffect(() => {
     let active = true
@@ -103,25 +108,7 @@ function App() {
               <ul className="space-y-3" role="list">
                 {checklists.map((checklist) => (
                   <li key={checklist.id}>
-                    <article
-                      aria-labelledby={`client-${checklist.id}`}
-                      className="rounded-lg border border-line bg-white p-4 wrap-anywhere"
-                    >
-                      <h3 id={`client-${checklist.id}`} className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold">
-                        {checklist.clientAlias}{' '}
-                        <time dateTime={checklist.period} className="text-xs font-medium text-muted">{checklist.period}</time>
-                      </h3>
-                      <p className="mt-1 text-sm text-muted">{checklist.language === 'fr' ? 'French (FR)' : 'English (EN)'}</p>
-                      {checklist.portalUrl && (
-                        <a className="mt-1 inline-flex items-start gap-1 text-sm text-brand-700 underline underline-offset-2" href={checklist.portalUrl}>
-                          {checklist.portalUrl}
-                          <ArrowUpRight size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
-                        </a>
-                      )}
-                      <ul className="mt-3 list-disc space-y-1 border-t border-line pt-2 pl-4 text-sm marker:text-brand-700">
-                        {checklist.items.map((item) => <li key={item.id}>{item.label}</li>)}
-                      </ul>
-                    </article>
+                    <SavedChecklist checklist={checklist} onUpdate={updateChecklist} />
                   </li>
                 ))}
               </ul>

@@ -66,15 +66,13 @@ it('creates two independent client checklists and restores both on reload', asyn
   const second = within(screen.getByRole('article', { name: 'Cedar Office 2026-11' }))
   expect(first.getByText('French (FR)')).toBeTruthy()
   expect(first.getByRole('link', { name: portal }).getAttribute('href')).toBe(portal)
-  expect(first.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
-    'Bank statement',
-    'Receipts',
-  ])
+  expect(first.getAllByRole('listitem')).toHaveLength(2)
+  expect(first.getByText('Bank statement')).toBeTruthy()
+  expect(first.getByText('Receipts')).toBeTruthy()
   expect(second.getByText('English (EN)')).toBeTruthy()
   expect(second.queryByRole('link')).toBeNull()
-  expect(second.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
-    'Payroll journal',
-  ])
+  expect(second.getAllByRole('listitem')).toHaveLength(1)
+  expect(second.getByText('Payroll journal')).toBeTruthy()
 })
 
 it.each([
@@ -108,6 +106,55 @@ it('rejects a duplicate client month without overwriting its saved items', async
   expect((await screen.findByRole('alert')).textContent).toBe(
     'A checklist already exists for this client alias and month.',
   )
-  expect(saved.getByRole('listitem').textContent).toBe('Receipts')
+  expect(within(saved.getByRole('listitem')).getByText('Receipts')).toBeTruthy()
   expect(screen.getByDisplayValue('Replacement')).toBeTruthy()
+})
+
+it('persists receipts, completion, and undo without changing another client', async () => {
+  const firstView = render(<App />)
+  await screen.findByRole('button', { name: 'Save checklist' })
+  fillChecklist('Atelier Demo', 'Receipts')
+  fireEvent.click(screen.getByRole('button', { name: 'Add item' }))
+  fireEvent.change(screen.getByLabelText('Item 2'), { target: { value: 'Bank statement' } })
+  submitChecklist()
+  const firstClient = within(await screen.findByRole('article', { name: 'Atelier Demo 2026-11' }))
+  expect(firstClient.getByText('2 outstanding')).toBeTruthy()
+
+  fillChecklist('Cedar Office', 'Receipts')
+  submitChecklist()
+  const secondClient = within(await screen.findByRole('article', { name: 'Cedar Office 2026-11' }))
+  fireEvent.click(firstClient.getByRole('button', { name: 'Mark Receipts received' }))
+  await firstClient.findByText('1 outstanding')
+  expect(secondClient.getByRole('button', { name: 'Mark Receipts received' })).toBeTruthy()
+
+  firstView.unmount()
+  const secondView = render(<App />)
+  const firstReload = within(await screen.findByRole('article', { name: 'Atelier Demo 2026-11' }))
+  expect(firstReload.getByText('1 outstanding')).toBeTruthy()
+  fireEvent.click(firstReload.getByRole('button', { name: 'Undo receipt for Receipts' }))
+  await firstReload.findByText('2 outstanding')
+
+  fireEvent.click(firstReload.getByRole('button', { name: 'Mark Receipts received' }))
+  await firstReload.findByText('1 outstanding')
+  fireEvent.click(firstReload.getByRole('button', { name: 'Mark Bank statement received' }))
+  await firstReload.findByText('Completed')
+  expect(firstReload.getByText('0 outstanding')).toBeTruthy()
+
+  secondView.unmount()
+  const thirdView = render(<App />)
+  const completed = within(await screen.findByRole('article', { name: 'Atelier Demo 2026-11' }))
+  expect(completed.getByText('Completed')).toBeTruthy()
+  fireEvent.click(completed.getByRole('button', { name: 'Undo receipt for Receipts' }))
+  await completed.findByText('1 outstanding')
+  expect(completed.queryByText('Completed')).toBeNull()
+
+  thirdView.unmount()
+  render(<App />)
+  const reopened = within(await screen.findByRole('article', { name: 'Atelier Demo 2026-11' }))
+  expect(reopened.getByText('1 outstanding')).toBeTruthy()
+  expect(reopened.getByRole('button', { name: 'Mark Receipts received' })).toBeTruthy()
+  expect(reopened.getByRole('button', { name: 'Undo receipt for Bank statement' })).toBeTruthy()
+  const untouched = within(screen.getByRole('article', { name: 'Cedar Office 2026-11' }))
+  expect(untouched.getByText('1 outstanding')).toBeTruthy()
+  expect(untouched.getByRole('button', { name: 'Mark Receipts received' })).toBeTruthy()
 })
