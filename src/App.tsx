@@ -2,19 +2,33 @@ import { ClipboardCheck, FileText, FolderOpen, HardDrive } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { sampleClose } from './demo/sampleClose'
 import type { Checklist } from './domain/checklist'
+import BackupPanel from './features/BackupPanel'
 import ChecklistForm from './features/ChecklistForm'
 import SavedChecklist from './features/SavedChecklist'
-import { loadChecklists } from './storage/checklists'
+import { loadChecklists, replaceChecklists } from './storage/checklists'
 
 function App() {
   const [checklists, setChecklists] = useState<Checklist[]>([])
   const [loading, setLoading] = useState(true)
   const [loadFailed, setLoadFailed] = useState(false)
+  const [restoring, setRestoring] = useState(false)
+  const [restoreCount, setRestoreCount] = useState(0)
   const { client, period, periodLabel, items } = sampleClose
   const outstandingCount = items.filter((item) => item.receivedAt === null).length
 
   function updateChecklist(updated: Checklist) {
     setChecklists((saved) => saved.map((checklist) => checklist.id === updated.id ? updated : checklist))
+  }
+
+  async function restoreChecklists(replacement: Checklist[]) {
+    setRestoring(true)
+    try {
+      await replaceChecklists(replacement)
+      setChecklists(replacement)
+      setRestoreCount((count) => count + 1)
+    } finally {
+      setRestoring(false)
+    }
   }
 
   useEffect(() => {
@@ -53,7 +67,12 @@ function App() {
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-10">
           <div className="min-w-0">
             {!loading && !loadFailed && (
-              <ChecklistForm onSave={(checklist) => setChecklists((saved) => [...saved, checklist])} />
+              <>
+                <div inert={restoring}>
+                  <ChecklistForm onSave={(checklist) => setChecklists((saved) => [...saved, checklist])} />
+                </div>
+                <BackupPanel onRestore={restoreChecklists} />
+              </>
             )}
             {loading && <p role="status" className="text-sm text-muted">Loading checklists</p>}
             {loadFailed && (
@@ -105,7 +124,7 @@ function App() {
                   No saved checklists.
                 </p>
               )}
-              <ul className="space-y-3" role="list">
+              <ul key={restoreCount} inert={restoring} className="space-y-3" role="list">
                 {checklists.map((checklist) => (
                   <li key={checklist.id}>
                     <SavedChecklist checklist={checklist} onUpdate={updateChecklist} />

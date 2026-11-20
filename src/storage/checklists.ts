@@ -56,6 +56,27 @@ export async function saveChecklist(checklist: Checklist): Promise<void> {
   }
 }
 
+export async function replaceChecklists(checklists: Checklist[]): Promise<void> {
+  const database = await openDatabase()
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(storeName, 'readwrite')
+      const store = transaction.objectStore(storeName)
+      transaction.oncomplete = () => resolve()
+      transaction.onabort = () => reject(transaction.error)
+      try {
+        store.clear()
+        for (const checklist of checklists) store.add(checklist)
+      } catch (error) {
+        transaction.abort()
+        reject(error)
+      }
+    })
+  } finally {
+    database.close()
+  }
+}
+
 export async function setItemReceived(
   checklistId: string,
   itemId: string,
