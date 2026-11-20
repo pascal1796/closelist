@@ -55,3 +55,42 @@ export async function saveChecklist(checklist: Checklist): Promise<void> {
     database.close()
   }
 }
+
+export async function setItemReceived(
+  checklistId: string,
+  itemId: string,
+  received: boolean,
+): Promise<Checklist> {
+  const database = await openDatabase()
+  try {
+    return await new Promise((resolve, reject) => {
+      const transaction = database.transaction(storeName, 'readwrite')
+      const store = transaction.objectStore(storeName)
+      const request = store.get(checklistId)
+      let updated: Checklist
+      let missingItem: Error | undefined
+
+      request.onsuccess = () => {
+        const checklist: Checklist | undefined = request.result
+        const item = checklist?.items.find((item) => item.id === itemId)
+        if (!checklist || !item) {
+          missingItem = new Error('Item not found in this checklist.')
+          transaction.abort()
+          return
+        }
+
+        const receivedAt = received ? (item.receivedAt ?? new Date().toISOString()) : null
+        updated = {
+          ...checklist,
+          items: checklist.items.map((item) => item.id === itemId ? { ...item, receivedAt } : item),
+        }
+        store.put(updated)
+      }
+
+      transaction.oncomplete = () => resolve(updated)
+      transaction.onabort = () => reject(missingItem ?? transaction.error)
+    })
+  } finally {
+    database.close()
+  }
+}
