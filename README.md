@@ -14,7 +14,12 @@ npm run build
 npm run dev
 ```
 
-Open the local URL printed by Vite. The page should show Maple Finch Studio for
+Open the local URL printed by Vite to see the public landing page. Select **Try the demo** to try synthetic
+English and French checklists and copy a reminder. Demo changes live in memory
+until you leave or reload and never appear in the workspace or a backup.
+
+Select **Open workspace** to manage real checklists. The workspace shows a
+read-only sample, Maple Finch Studio for
 October 2026 with three requested items: Bank statement, Credit card statement,
 and Payroll summary. All three should be marked Outstanding, and the summary
 should read **3 outstanding**.
@@ -51,6 +56,27 @@ the file under **Browser storage and backup** and choose **Replace saved
 checklists**. The restore replaces every saved checklist on that profile.
 Invalid files and cancelled imports leave existing data intact. Demo data,
 attachments, and tracking data are excluded.
+
+## Pilot Enquiries
+
+Set `VITE_PILOT_ENQUIRY_EMAIL` to a public business address you control before
+running Vite or building. For local development, set it in `.env.local`.
+The public landing page advertises the **CAD 49 assisted first close for up to
+five clients** and uses the configured address for the enquiry link. The link
+opens the visitor's mail client. Without a valid address, the link is hidden.
+Vite embeds the address in the public bundle. Keep credentials out of this
+variable.
+
+## Browser Tests
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+The Playwright suite starts its own Vite server on port 4177 and runs at desktop
+and phone widths. Set `CLOSELIST_E2E_CHROME=1` to use installed Google Chrome
+instead of Playwright's bundled Chromium.
 
 `npm test` runs the tests once. `npm run build` type-checks and writes the
 production site to `dist/`. Run `npm run preview` to serve that build locally.
