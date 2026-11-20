@@ -50,3 +50,17 @@ export function createChecklist(draft: ChecklistDraft): Checklist {
     items: labels.map((label) => ({ id: crypto.randomUUID(), label, receivedAt: null })),
   }
 }
+
+export function duplicateChecklist(source: Checklist, period: string): Checklist {
+  const copy = createChecklist({
+    clientAlias: source.clientAlias,
+    period,
+    language: source.language,
+    portalUrl: source.portalUrl ?? '',
+    itemLabels: source.items.map((item) => item.label),
+  })
+  if (copy.period <= source.period) {
+    throw new Error('Choose a month after the original checklist.')
+  }
+  return copy
+}
