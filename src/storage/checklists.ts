@@ -1,0 +1,57 @@
+import type { Checklist } from '../domain/checklist'
+
+const databaseName = 'closelist'
+const databaseVersion = 1
+const storeName = 'checklists'
+
+function openDatabase(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(databaseName, databaseVersion)
+    let blocked = false
+
+    request.onupgradeneeded = (event) => {
+      if (event.oldVersion < 1) {
+        const store = request.result.createObjectStore(storeName, { keyPath: 'id' })
+        store.createIndex('clientPeriod', ['clientAlias', 'period'], { unique: true })
+      }
+    }
+    request.onblocked = () => {
+      blocked = true
+      reject(new Error('Close other CloseList tabs, then try again.'))
+    }
+    request.onerror = () => reject(request.error)
+    request.onsuccess = () => {
+      const database = request.result
+      database.onversionchange = () => database.close()
+      if (blocked) database.close()
+      else resolve(database)
+    }
+  })
+}
+
+export async function loadChecklists(): Promise<Checklist[]> {
+  const database = await openDatabase()
+  try {
+    return await new Promise((resolve, reject) => {
+      const request = database.transaction(storeName).objectStore(storeName).getAll()
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(request.error)
+    })
+  } finally {
+    database.close()
+  }
+}
+
+export async function saveChecklist(checklist: Checklist): Promise<void> {
+  const database = await openDatabase()
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(storeName, 'readwrite')
+      const request = transaction.objectStore(storeName).add(checklist)
+      transaction.oncomplete = () => resolve()
+      transaction.onabort = () => reject(transaction.error ?? request.error)
+    })
+  } finally {
+    database.close()
+  }
+}
