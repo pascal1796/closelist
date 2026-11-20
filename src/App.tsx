@@ -54,12 +54,12 @@ function App() {
     <>
       <header className="border-b border-line bg-white">
         <div className="page-width flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
-          <div className="flex items-center gap-3 text-lg font-bold">
+          <a href="./" className="flex items-center gap-3 text-lg font-bold">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-900 text-white">
               <ClipboardCheck size={19} aria-hidden="true" />
             </span>
             CloseList
-          </div>
+          </a>
           <p className="flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
             <HardDrive size={15} className="shrink-0 text-brand-700" aria-hidden="true" />
             Local storage

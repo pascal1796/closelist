@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { IDBFactory } from 'fake-indexeddb'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import App from '../App'
@@ -72,7 +72,9 @@ it('rejects invalid files and leaves existing records intact when a valid restor
 
   await selectFile(serializeBackup([makeChecklist('Replacement')]))
   const review = within(await screen.findByRole('group', { name: 'Confirm backup replacement' }))
-  fireEvent.click(review.getByRole('button', { name: 'Cancel' }))
+  const cancel = review.getByRole('button', { name: 'Cancel' })
+  await waitFor(() => expect(document.activeElement).toBe(cancel))
+  fireEvent.click(cancel)
   await screen.findByText('Import cancelled. Saved checklists were kept.')
   expect(screen.queryByRole('button', { name: 'Replace saved checklists' })).toBeNull()
   expect(document.activeElement).toBe(screen.getByLabelText('Select a JSON backup to import'))
