@@ -37,6 +37,12 @@ Drafts use the outstanding items and the saved portal link, when present.
 Receipt changes clear the current draft. Completed checklists have no draft
 controls.
 
+To roll forward a saved checklist, open **Duplicate checklist** and choose a
+later month. The copy starts with all items outstanding and keeps the client's
+item labels, language, and portal link. The original stays in **Saved checklists**.
+If that client already has a checklist for the selected month, CloseList links
+to it instead of creating another one.
+
 Saved checklists use IndexedDB in the current browser profile and origin.
 Verify reloads at the same local URL. Clearing site data removes saved
 checklists.

@@ -13,6 +13,10 @@ function App() {
   const { client, period, periodLabel, items } = sampleClose
   const outstandingCount = items.filter((item) => item.receivedAt === null).length
 
+  function addChecklist(checklist: Checklist) {
+    setChecklists((saved) => saved.some((entry) => entry.id === checklist.id) ? saved : [...saved, checklist])
+  }
+
   function updateChecklist(updated: Checklist) {
     setChecklists((saved) => saved.map((checklist) => checklist.id === updated.id ? updated : checklist))
   }
@@ -53,7 +57,7 @@ function App() {
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-10">
           <div className="min-w-0">
             {!loading && !loadFailed && (
-              <ChecklistForm onSave={(checklist) => setChecklists((saved) => [...saved, checklist])} />
+              <ChecklistForm onSave={addChecklist} />
             )}
             {loading && <p role="status" className="text-sm text-muted">Loading checklists</p>}
             {loadFailed && (
@@ -108,7 +112,7 @@ function App() {
               <ul className="space-y-3" role="list">
                 {checklists.map((checklist) => (
                   <li key={checklist.id}>
-                    <SavedChecklist checklist={checklist} onUpdate={updateChecklist} />
+                    <SavedChecklist checklist={checklist} onUpdate={updateChecklist} onSave={addChecklist} />
                   </li>
                 ))}
               </ul>

@@ -56,6 +56,20 @@ export async function saveChecklist(checklist: Checklist): Promise<void> {
   }
 }
 
+export async function findChecklist(clientAlias: string, period: string): Promise<Checklist | undefined> {
+  const database = await openDatabase()
+  try {
+    return await new Promise((resolve, reject) => {
+      const index = database.transaction(storeName).objectStore(storeName).index('clientPeriod')
+      const request = index.get([clientAlias, period])
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(request.error)
+    })
+  } finally {
+    database.close()
+  }
+}
+
 export async function setItemReceived(
   checklistId: string,
   itemId: string,

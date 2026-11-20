@@ -2,14 +2,16 @@ import { ArrowUpRight, Check, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import type { Checklist } from '../domain/checklist'
 import { setItemReceived } from '../storage/checklists'
+import DuplicateChecklistForm from './DuplicateChecklistForm'
 import ReminderEditor from './ReminderEditor'
 
 type SavedChecklistProps = {
   checklist: Checklist
   onUpdate: (checklist: Checklist) => void
+  onSave: (checklist: Checklist) => void
 }
 
-export default function SavedChecklist({ checklist, onUpdate }: SavedChecklistProps) {
+export default function SavedChecklist({ checklist, onUpdate, onSave }: SavedChecklistProps) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const outstandingItems = checklist.items.filter((item) => item.receivedAt === null)
@@ -32,7 +34,7 @@ export default function SavedChecklist({ checklist, onUpdate }: SavedChecklistPr
       aria-labelledby={`client-${checklist.id}`}
       className="rounded-lg border border-line bg-white p-4 wrap-anywhere"
     >
-      <h3 id={`client-${checklist.id}`} className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold">
+      <h3 id={`client-${checklist.id}`} tabIndex={-1} className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold">
         {checklist.clientAlias}{' '}
         <time dateTime={checklist.period} className="text-xs font-medium text-muted">{checklist.period}</time>
       </h3>
@@ -85,6 +87,7 @@ export default function SavedChecklist({ checklist, onUpdate }: SavedChecklistPr
           disabled={saving}
         />
       )}
+      <DuplicateChecklistForm source={checklist} onSave={onSave} />
     </article>
   )
 }
