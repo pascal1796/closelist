@@ -2,6 +2,7 @@ import { ArrowUpRight, Check, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import type { Checklist } from '../domain/checklist'
 import { setItemReceived } from '../storage/checklists'
+import ReminderEditor from './ReminderEditor'
 
 type SavedChecklistProps = {
   checklist: Checklist
@@ -11,7 +12,8 @@ type SavedChecklistProps = {
 export default function SavedChecklist({ checklist, onUpdate }: SavedChecklistProps) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
-  const outstanding = checklist.items.filter((item) => item.receivedAt === null).length
+  const outstandingItems = checklist.items.filter((item) => item.receivedAt === null)
+  const outstanding = outstandingItems.length
 
   async function updateReceipt(itemId: string, received: boolean) {
     setSaving(true)
@@ -76,6 +78,13 @@ export default function SavedChecklist({ checklist, onUpdate }: SavedChecklistPr
         })}
       </ul>
       {error && <p role="alert" className="mt-2 text-sm text-red-800">{error}</p>}
+      {outstanding > 0 && (
+        <ReminderEditor
+          key={JSON.stringify(outstandingItems.map((item) => item.id))}
+          checklist={checklist}
+          disabled={saving}
+        />
+      )}
     </article>
   )
 }

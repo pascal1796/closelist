@@ -30,6 +30,13 @@ Use **Mark received** on a saved checklist item to reduce its outstanding count.
 When the count reaches zero, the checklist is **Completed**. Use **Undo receipt**
 to make an item outstanding again. Both actions persist after reload.
 
+For an incomplete checklist, choose a **Draft language** and **Generate draft**.
+Edit the subject and email body, then copy each into your mail client. If the
+browser blocks copying, CloseList selects the text so you can copy it manually.
+Drafts use the outstanding items and the saved portal link, when present.
+Receipt changes clear the current draft. Completed checklists have no draft
+controls.
+
 Saved checklists use IndexedDB in the current browser profile and origin.
 Verify reloads at the same local URL. Clearing site data removes saved
 checklists.
