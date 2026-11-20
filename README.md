@@ -45,7 +45,12 @@ to it instead of creating another one.
 
 Saved checklists use IndexedDB in the current browser profile and origin.
 Verify reloads at the same local URL. Clearing site data removes saved
-checklists.
+checklists. **Export JSON backup** downloads all saved checklists with their
+receipt history. Keep the file private. To restore it in another profile, select
+the file under **Browser storage and backup** and choose **Replace saved
+checklists**. The restore replaces every saved checklist on that profile.
+Invalid files and cancelled imports leave existing data intact. Demo data,
+attachments, and tracking data are excluded.
 
 `npm test` runs the tests once. `npm run build` type-checks and writes the
 production site to `dist/`. Run `npm run preview` to serve that build locally.

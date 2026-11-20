@@ -1,7 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createChecklist } from '../domain/checklist'
-import { loadChecklists, saveChecklist, setItemReceived } from './checklists'
+import { loadChecklists, replaceChecklists, saveChecklist, setItemReceived } from './checklists'
 
 beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()))
 afterEach(() => vi.unstubAllGlobals())
@@ -35,4 +35,14 @@ it('keeps both receipt changes when two writes target different items in one che
 
   const [saved] = await loadChecklists()
   expect(saved.items.map((item) => item.receivedAt)).toEqual([expect.any(String), expect.any(String)])
+})
+
+it('rolls back the clear and inserts if a restore write fails', async () => {
+  const original = makeChecklist('Original')
+  await saveChecklist(original)
+  const replacement = makeChecklist('Replacement')
+  const duplicate = makeChecklist('Replacement')
+
+  await expect(replaceChecklists([replacement, duplicate])).rejects.toMatchObject({ name: 'ConstraintError' })
+  expect(await loadChecklists()).toEqual([original])
 })
