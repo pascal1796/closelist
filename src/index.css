@@ -1,0 +1,88 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172623;
+  background: #f8faf9;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+.page-width {
+  width: min(100% - 2rem, 46rem);
+  margin-inline: auto;
+}
+
+.app-header {
+  padding-block: 0.9rem;
+  background: #163c34;
+  color: #fff;
+  font-weight: 700;
+}
+
+main {
+  padding-block: 2rem 3rem;
+}
+
+h1, h2, p, dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.85rem;
+}
+
+.close-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin-block: 1rem 2rem;
+}
+
+dt {
+  color: #485b55;
+  font-size: 0.875rem;
+}
+
+dd {
+  font-weight: 600;
+}
+
+.requests-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+.outstanding, .item-status {
+  color: #794500;
+  font-size: 0.875rem;
+}
+
+.outstanding {
+  font-weight: 650;
+}
+
+.requests {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #ced8d3;
+}
+
+.requests li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid #ced8d3;
+}
