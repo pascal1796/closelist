@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CloseList | CL-UX-01 design reference</title>
+  <link rel="stylesheet" href="wireframes.css" />
+</head>
+<body>
+  <header class="index">
+    <div class="canvas">
+      <p class="eyebrow">CL-UX-01 / Design proposal</p>
+      <h1>CloseList workflow reference</h1>
+      <p>Static wireframes with fictional records. Numbered markers correspond to the design notes.</p>
+      <nav aria-label="Wireframes">
+        <a href="#overview">Overview</a>
+        <a href="#detail">Close detail</a>
+        <a href="#reminder">Reminder review</a>
+        <a href="#backup">Backup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sheet" id="overview" aria-labelledby="overview-title">
+      <div class="canvas">
+        <div class="sheet-heading">
+          <span class="eyebrow">01 / Proposed screen</span>
+          <h2 id="overview-title">Client and month overview</h2>
+        </div>
+        <div class="mock">
+          <div class="app-bar">
+            <span class="wordmark">CloseList</span>
+            <span class="badge local">Local workspace <span class="pin">1</span></span>
+          </div>
+          <div class="content">
+            <div class="heading-row">
+              <div>
+                <p class="eyebrow">Workspace</p>
+                <h3>Monthly close</h3>
+              </div>
+              <span class="action primary">New checklist <span class="pin">2</span></span>
+            </div>
+            <div class="section-row">
+              <h4>Saved checklists</h4>
+              <span class="quiet">Browser storage and backup</span>
+            </div>
+            <ul class="rows">
+              <li class="overview-row">
+                <div>
+                  <strong>Harbour Paper Studio <span class="pin">3</span></strong>
+                  <p class="quiet"><time datetime="2026-11">November 2026</time></p>
+                </div>
+                <span class="badge pending">2 outstanding</span>
+                <span class="action secondary">Open close</span>
+              </li>
+              <li class="overview-row">
+                <div>
+                  <strong>Cedar Office</strong>
+                  <p class="quiet"><time datetime="2026-10">October 2026</time></p>
+                </div>
+                <span class="badge complete">Completed</span>
+                <span class="action secondary">Open close</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mode-note">
+          <strong>Demo header example</strong>
+          <span class="badge demo">Demo only <span class="pin">4</span></span>
+          <span>Fictional records. Separate from your workspace and backups.</span>
+        </div>
+        <ol class="notes">
+          <li>Keep the mode visible in the header. The workspace uses “Local workspace”.</li>
+          <li>New checklist is the single primary action. The existing form keeps its fields and validation.</li>
+          <li>Keep alias, month and status together. Open the existing saved close from its row.</li>
+          <li>Demo example for comparison. Use this cue instead of the local badge in demo mode, never as a real record.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sheet" id="detail" aria-labelledby="detail-title">
+      <div class="canvas">
+        <div class="sheet-heading">
+          <span class="eyebrow">02 / Proposed screen</span>
+          <h2 id="detail-title">Close detail</h2>
+        </div>
+        <div class="mock">
+          <div class="app-bar">
+            <span class="wordmark">CloseList</span>
+            <span class="badge local">Local workspace</span>
+          </div>
+          <div class="content">
+            <p class="quiet back">Saved checklists / Close detail</p>
+            <div class="heading-row">
+              <div>
+                <h3>Harbour Paper Studio <span class="pin">1</span></h3>
+                <p class="quiet"><time datetime="2026-11">November 2026</time> · English (EN)</p>
+              </div>
+              <span class="action primary">Prepare reminder <span class="pin">2</span></span>
+            </div>
+            <div class="section-row">
+              <h4>Requested items <span class="pin">3</span></h4>
+              <span class="badge pending">2 outstanding</span>
+            </div>
+            <ul class="rows">
+              <li class="item-row"><strong>Bank statement</strong><span class="badge complete">Received</span><span class="action secondary">Undo receipt</span></li>
+              <li class="item-row"><strong>Credit card statement</strong><span class="badge pending">Outstanding</span><span class="action secondary">Mark received</span></li>
+              <li class="item-row"><strong>Payroll summary</strong><span class="badge pending">Outstanding</span><span class="action secondary">Mark received</span></li>
+            </ul>
+            <div class="utility-row">
+              <span class="quiet">Duplicate checklist <span class="pin">4</span></span>
+              <span class="quiet">Browser storage and backup</span>
+            </div>
+          </div>
+        </div>
+        <ol class="notes">
+          <li>Place alias and period above the item list. Wrap long aliases instead of hiding the period on phones.</li>
+          <li>Prepare reminder opens the existing draft flow. A completed close shows Completed and 0 outstanding, with no reminder action.</li>
+          <li>Pair text status with a consistent row structure. Receipt actions remain secondary and target one item.</li>
+          <li>Keep rollover and backup in the utility area. Neither competes with the partial close’s primary action.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sheet" id="reminder" aria-labelledby="reminder-title">
+      <div class="canvas">
+        <div class="sheet-heading">
+          <span class="eyebrow">03 / Proposed screen</span>
+          <h2 id="reminder-title">Reminder review</h2>
+        </div>
+        <div class="mock">
+          <div class="app-bar">
+            <span class="wordmark">CloseList</span>
+            <span class="badge local">Local workspace</span>
+          </div>
+          <div class="content">
+            <p class="quiet back">Saved checklists / Close detail</p>
+            <div class="heading-row">
+              <div>
+                <h3>Review reminder</h3>
+                <p class="quiet"><strong>Harbour Paper Studio</strong> · <time datetime="2026-11">November 2026</time> <span class="pin">1</span></p>
+              </div>
+              <span class="badge pending">2 outstanding</span>
+            </div>
+            <div class="review-context">
+              <div>
+                <p class="field-label">Draft language</p>
+                <div class="field">English (EN)</div>
+              </div>
+              <div>
+                <p class="field-label">Saved portal <span class="pin">2</span></p>
+                <p class="url">https://example.com/close-portal</p>
+              </div>
+            </div>
+            <div class="editor">
+              <p class="quiet">Copy the draft into your own mail client. CloseList sends nothing.</p>
+              <div>
+                <p class="field-label">Subject</p>
+                <div class="field">Monthly close for November 2026: outstanding documents</div>
+                <div class="copy-row"><span class="action secondary">Copy subject <span class="pin">3</span></span></div>
+              </div>
+              <div>
+                <p class="field-label">Email body</p>
+                <div class="field body-field">Hello,<br><br>Could you please send the following documents for the November 2026 close?<br><br>- Credit card statement<br>- Payroll summary<br><br>You can upload the documents to the portal: https://example.com/close-portal<br><br>Thank you!</div>
+                <div class="copy-row">
+                  <span class="action primary">Copy body</span>
+                  <span class="quiet">Email body copied.</span>
+                </div>
+              </div>
+            </div>
+            <p class="alternate"><span class="pin">4</span> <strong>Alternate state: Draft may be out of date.</strong> Preserve edits and replace only on explicit regeneration.</p>
+          </div>
+        </div>
+        <ol class="notes">
+          <li>Repeat client and month in the editor itself. Keep them in sight of both fields without relying on the card above.</li>
+          <li>Show the generated draft language and the saved portal destination. The destination wraps rather than truncates.</li>
+          <li>Make Copy body primary after generation. Keep Copy subject and field-specific feedback beside the matching input.</li>
+          <li>CL-UX-03 proposal. If receipt state or chosen language changes, keep edits visible, pause copy, and make Regenerate draft the primary action.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sheet" id="backup" aria-labelledby="backup-title">
+      <div class="canvas">
+        <div class="sheet-heading">
+          <span class="eyebrow">04 / Proposed screen</span>
+          <h2 id="backup-title">Backup entry</h2>
+        </div>
+        <div class="mock">
+          <div class="app-bar">
+            <span class="wordmark">CloseList</span>
+            <span class="badge local">Local workspace <span class="pin">1</span></span>
+          </div>
+          <div class="content">
+            <p class="quiet back">Workspace / Browser storage and backup</p>
+            <div class="heading-row">
+              <div>
+                <h3>Browser storage and backup</h3>
+                <p class="quiet">All saved checklists in this browser profile <span class="pin">2</span></p>
+              </div>
+              <span class="action primary">Export JSON backup <span class="pin">3</span></span>
+            </div>
+            <div class="review-context backup-panel">
+              <div>
+                <h4>Browser-local records</h4>
+                <p class="quiet">Clearing this site's data removes saved checklists. Keep your JSON backup private.</p>
+              </div>
+              <div>
+                <h4>Restore a backup</h4>
+                <p class="quiet">Select a JSON file to validate it before replacement.</p>
+                <span class="action secondary choose-file">Choose JSON file</span>
+              </div>
+            </div>
+            <p class="alternate"><span class="pin">4</span> <strong>Alternate state: Confirm replacement.</strong> Show the incoming checklist count, Cancel, and Replace saved checklists as the only emphasized action.</p>
+          </div>
+        </div>
+        <ol class="notes">
+          <li>Keep the local cue on this entry. Demo mode has no backup action.</li>
+          <li>Use global browser-profile scope here, since backup never targets one client or month.</li>
+          <li>Export is primary on entry. Choosing a file is secondary and does not write records.</li>
+          <li>On valid input, switch emphasis to explicit replacement. Keep Cancel reachable and show invalid-file feedback next to the file field.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
