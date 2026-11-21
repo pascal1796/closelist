@@ -29,7 +29,10 @@ export default function DemoPage() {
 
   return (
     <main className="page-width py-8 sm:py-11">
-      <h1 className="text-3xl font-semibold sm:text-4xl">CloseList demo</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-3xl font-semibold sm:text-4xl">CloseList demo</h1>
+        <span className="status-badge mode-demo">Demo only</span>
+      </div>
       <p className="mt-2 text-sm text-muted">Fictional records. Demo changes stay out of your workspace and backups.</p>
       <div className="my-6 flex flex-wrap items-center gap-3">
         <div role="group" aria-label="Demo language" className="inline-flex flex-wrap gap-1 rounded-lg border border-line bg-white p-1">
@@ -40,7 +43,7 @@ export default function DemoPage() {
             <span lang="fr">Français</span>
           </button>
         </div>
-        <button type="button" className="button border border-line bg-white text-brand-700 hover:bg-brand-50" onClick={resetDemo}>
+        <button type="button" className="button button-secondary" onClick={resetDemo}>
           <RotateCcw size={16} aria-hidden="true" /> Reset demo
         </button>
       </div>
@@ -51,7 +54,7 @@ export default function DemoPage() {
           </h2>
           <div className="mb-2 mt-1 flex flex-wrap items-center gap-3 text-sm text-muted">
             <time dateTime={checklist.period} lang={language}>{language === 'fr' ? 'novembre 2026' : 'November 2026'}</time>
-            <p role="status" className="rounded-md bg-white px-2 py-1 font-medium">
+            <p role="status" className={`status-badge ${outstanding.length ? 'status-outstanding' : 'status-received'}`}>
               {outstanding.length ? `${outstanding.length} outstanding` : 'Completed'}
             </p>
           </div>
@@ -63,7 +66,7 @@ export default function DemoPage() {
                   <span lang={language}>{item.label}</span>
                   <button
                     type="button"
-                    className="button min-w-36 justify-center border border-line bg-white text-brand-700 hover:bg-brand-50"
+                    className="button button-secondary min-w-36 justify-center"
                     aria-label={received ? `Undo receipt for ${item.label}` : `Mark ${item.label} received`}
                     onClick={() => updateReceipt(item.id, !received)}
                   >
@@ -75,15 +78,14 @@ export default function DemoPage() {
             })}
           </ul>
         </section>
-        {outstanding.length > 0 && (
-          <section aria-label="Demo draft" className="min-w-0 border-t border-line pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
-            <ReminderEditor
-              key={JSON.stringify([language, resetCount, outstanding.map((item) => item.id)])}
-              checklist={checklist}
-              disabled={false}
-            />
-          </section>
-        )}
+        <section hidden={outstanding.length === 0} aria-label="Demo draft" className="min-w-0 border-t border-line pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+          <ReminderEditor
+            key={`${language}-${resetCount}`}
+            checklist={checklist}
+            disabled={false}
+            contextLanguage={language}
+          />
+        </section>
       </div>
     </main>
   )

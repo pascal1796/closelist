@@ -54,7 +54,7 @@ export default function DuplicateChecklistForm({ source, onSave }: DuplicateChec
 
   return (
     <details className="mt-3 border-t border-line pt-3">
-      <summary className="cursor-pointer rounded-sm text-sm font-semibold text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+      <summary className="cursor-pointer rounded-sm text-sm font-semibold text-brand-700">
         Duplicate checklist
       </summary>
       <form className="mt-3" onSubmit={submit}>
@@ -63,7 +63,7 @@ export default function DuplicateChecklistForm({ source, onSave }: DuplicateChec
             New month
             <input className="field-control" name="period" type="month" placeholder="YYYY-MM" required />
           </label>
-          <button type="submit" className="button border border-line text-brand-700 hover:bg-brand-50">
+          <button type="submit" className="button button-secondary">
             <Copy size={16} aria-hidden="true" />
             {saving ? 'Duplicating' : 'Duplicate to month'}
           </button>
