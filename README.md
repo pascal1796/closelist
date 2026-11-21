@@ -18,11 +18,8 @@ Open the local URL printed by Vite to see the public landing page. Select **Try 
 English and French checklists and copy a reminder. Demo changes live in memory
 until you leave or reload and never appear in the workspace or a backup.
 
-Select **Open workspace** to manage real checklists. The workspace shows a
-read-only sample, Maple Finch Studio for
-October 2026 with three requested items: Bank statement, Credit card statement,
-and Payroll summary. All three should be marked Outstanding, and the summary
-should read **3 outstanding**.
+Select **Open workspace** to manage saved checklists. A fresh browser profile
+starts with no saved checklists. Fictional examples are available in the demo.
 
 Use **New checklist** to enter a fictional client alias, a month, English or
 French, an optional HTTPS portal link, and one or more item labels. Save and
@@ -35,12 +32,15 @@ Use **Mark received** on a saved checklist item to reduce its outstanding count.
 When the count reaches zero, the checklist is **Completed**. Use **Undo receipt**
 to make an item outstanding again. Both actions persist after reload.
 
-For an incomplete checklist, choose a **Draft language** and **Generate draft**.
+For an incomplete checklist, choose **Prepare reminder** to generate a draft.
+To change languages, choose a **Draft language** and select **Regenerate draft**.
+**Undo draft** removes the first draft or restores the previous text and
+language after regenerating.
 Edit the subject and email body, then copy each into your mail client. If the
 browser blocks copying, CloseList selects the text so you can copy it manually.
 Drafts use the outstanding items and the saved portal link, when present.
-Receipt changes clear the current draft. Completed checklists have no draft
-controls.
+Receipt or language changes flag the draft as stale and pause copying. Edits
+are kept until explicit regeneration. Completed checklists have no draft controls.
 
 To roll forward a saved checklist, open **Duplicate checklist** and choose a
 later month. The copy starts with all items outstanding and keeps the client's

@@ -94,7 +94,7 @@ export default function ChecklistForm({ onSave }: { onSave: (checklist: Checklis
                 {itemIds.length > 1 && (
                   <button
                     type="button"
-                    className="button size-10 shrink-0 justify-center border border-line px-0 text-muted hover:bg-red-50 hover:text-red-700"
+                    className="button size-10 shrink-0 justify-center border border-control-line px-0 text-muted hover:bg-red-50 hover:text-red-700"
                     aria-label={`Remove item ${index + 1}`}
                     title={`Remove item ${index + 1}`}
                     onClick={() => setItemIds((ids) => ids.filter((item) => item !== id))}
@@ -106,7 +106,7 @@ export default function ChecklistForm({ onSave }: { onSave: (checklist: Checklis
             ))}
             <button
               type="button"
-              className="button border border-line bg-white text-brand-700 hover:bg-brand-50"
+              className="button button-secondary"
               onClick={() => setItemIds((ids) => [...ids, ids[ids.length - 1] + 1])}
             >
               <Plus size={16} aria-hidden="true" />
@@ -123,7 +123,7 @@ export default function ChecklistForm({ onSave }: { onSave: (checklist: Checklis
           <p role="status" className="flex items-center gap-2 text-sm font-medium text-brand-700">
             {savedMessage && <><Check size={16} aria-hidden="true" />{savedMessage}</>}
           </p>
-          <button className="button ml-auto bg-brand-900 text-white hover:bg-brand-700" type="submit">
+          <button className="button button-primary ml-auto" type="submit">
             <Save size={16} aria-hidden="true" />
             {saving ? 'Saving checklist' : 'Save checklist'}
           </button>

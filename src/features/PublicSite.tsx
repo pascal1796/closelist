@@ -38,7 +38,7 @@ function LandingPage() {
             <span className="ml-2 text-sm text-muted">for up to five clients</span>
           </p>
           {pilotLink && (
-            <a href={pilotLink} className="button mt-4 border border-line bg-white text-brand-700 hover:bg-brand-50">
+            <a href={pilotLink} className="button button-secondary mt-4">
               <Mail size={16} aria-hidden="true" /> Enquire about the pilot
             </a>
           )}

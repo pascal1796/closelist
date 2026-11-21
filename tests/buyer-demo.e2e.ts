@@ -42,7 +42,7 @@ test('tries both demo languages and keeps the real workspace and its backup sepa
   await form.locator('input[type=month]').fill('2026-12')
   await form.getByRole('textbox', { name: 'Item 1' }).fill('Real workspace test item')
   await form.getByRole('button', { name: 'Save checklist' }).press('Enter')
-  await expect(page.getByRole('article', { name: 'Workspace QA 2026-12' })).toBeVisible()
+  await expect(page.getByRole('article', { name: 'Workspace QA December 2026' })).toBeVisible()
 
   await page.getByRole('link', { name: 'CloseList' }).press('Enter')
   await page.getByRole('link', { name: 'Try the demo' }).press('Enter')

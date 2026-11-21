@@ -1,5 +1,5 @@
 import { Download } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { parseBackup, serializeBackup } from '../domain/backup'
 import type { Checklist } from '../domain/checklist'
@@ -22,23 +22,26 @@ export default function BackupPanel({ onRestore }: {
   const [pending, setPending] = useState<ReturnType<typeof parseBackup> | null>(null)
   const [busy, setBusy] = useState(false)
   const [feedback, setFeedback] = useState('')
-  const [error, setError] = useState('')
+  const [error, setError] = useState<{ kind: 'export' | 'file' | 'restore'; message: string } | null>(null)
+  const errorId = useId()
   const fileInput = useRef<HTMLInputElement>(null)
   const cancelButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    if (pending && !busy) cancelButton.current?.focus()
-  }, [pending, busy])
+    if (busy) return
+    if (pending) cancelButton.current?.focus()
+    else if (error?.kind === 'file' || feedback === 'Backup restored.') fileInput.current?.focus()
+  }, [pending, busy, error, feedback])
 
   async function exportFile() {
     setBusy(true)
     setFeedback('')
-    setError('')
+    setError(null)
     try {
       downloadBackup(serializeBackup(await loadChecklists()))
       setFeedback('Backup downloaded.')
     } catch {
-      setError('Could not download the backup. Try again.')
+      setError({ kind: 'export', message: 'Could not download the backup. Try again.' })
     } finally {
       setBusy(false)
     }
@@ -53,11 +56,11 @@ export default function BackupPanel({ onRestore }: {
     setBusy(true)
     setPending(null)
     setFeedback('')
-    setError('')
+    setError(null)
     try {
       setPending(parseBackup(await file.text()))
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Could not read this backup file.')
+      setError({ kind: 'file', message: error instanceof Error ? error.message : 'Could not read this backup file.' })
     } finally {
       setBusy(false)
     }
@@ -65,7 +68,7 @@ export default function BackupPanel({ onRestore }: {
 
   function cancelRestore() {
     setPending(null)
-    setError('')
+    setError(null)
     setFeedback('Import cancelled. Saved checklists were kept.')
     fileInput.current?.focus()
   }
@@ -73,14 +76,14 @@ export default function BackupPanel({ onRestore }: {
   async function confirmRestore() {
     if (!pending || busy) return
     setBusy(true)
-    setError('')
+    setError(null)
     setFeedback('')
     try {
       await onRestore(pending.checklists)
       setPending(null)
       setFeedback('Backup restored.')
     } catch {
-      setError('Could not restore the backup. Saved checklists were kept.')
+      setError({ kind: 'restore', message: 'Could not restore the backup. Saved checklists were kept.' })
     } finally {
       setBusy(false)
     }
@@ -89,6 +92,7 @@ export default function BackupPanel({ onRestore }: {
   return (
     <section aria-labelledby="backup-heading" className="mt-7 space-y-3 border-t border-line pt-4">
       <h2 id="backup-heading" className="text-lg font-semibold">Browser storage and backup</h2>
+      <p className="text-sm font-medium">All saved checklists in this browser profile</p>
       <p className="text-sm text-muted">
         Checklists are stored in this browser profile, without an account or sync. Clearing site data
         removes them. Keep a private JSON backup before clearing data or switching browsers.
@@ -99,13 +103,14 @@ export default function BackupPanel({ onRestore }: {
       </p>
       <button
         type="button"
-        className="button border border-line bg-white text-brand-700 hover:bg-brand-50"
+        className={`button ${pending ? 'button-secondary' : 'button-primary'}`}
         disabled={busy}
         onClick={exportFile}
       >
         <Download size={16} aria-hidden="true" />
         Export JSON backup
       </button>
+      {error?.kind === 'export' && <p role="alert" className="text-sm text-red-800">{error.message}</p>}
       <label className="field-label">
         Select a JSON backup to import
         <input
@@ -115,8 +120,11 @@ export default function BackupPanel({ onRestore }: {
           className="field-control file:mr-3 file:border-0 file:bg-transparent file:py-2 file:text-brand-700"
           disabled={busy}
           onChange={readFile}
+          aria-invalid={error?.kind === 'file' || undefined}
+          aria-describedby={error?.kind === 'file' ? errorId : undefined}
         />
       </label>
+      {error?.kind === 'file' && <p id={errorId} role="alert" className="text-sm text-red-800">{error.message}</p>}
       {pending && (
         <div role="group" aria-label="Confirm backup replacement" className="space-y-3 rounded-md border border-amber-200 bg-amber-50 p-3">
           <p className="text-sm text-amber-900">
@@ -124,16 +132,16 @@ export default function BackupPanel({ onRestore }: {
             {' '}{pending.checklists.length === 1 ? 'checklist' : 'checklists'} in this backup?
           </p>
           <div className="flex flex-wrap gap-2">
-            <button ref={cancelButton} type="button" className="button border border-line bg-white" disabled={busy} onClick={cancelRestore}>
+            <button ref={cancelButton} type="button" className="button button-secondary" disabled={busy} onClick={cancelRestore}>
               Cancel
             </button>
-            <button type="button" className="button bg-brand-900 text-white hover:bg-brand-700" disabled={busy} onClick={confirmRestore}>
+            <button type="button" className="button button-primary" disabled={busy} onClick={confirmRestore}>
               Replace saved checklists
             </button>
           </div>
+          {error?.kind === 'restore' && <p role="alert" className="text-sm text-red-800">{error.message}</p>}
         </div>
       )}
-      {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
       <p role="status" className="text-sm text-muted">{feedback}</p>
     </section>
   )

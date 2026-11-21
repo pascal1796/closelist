@@ -31,12 +31,12 @@ it('copies into the selected month with fresh items and preserves prior history 
   await saveChecklist(duplicateChecklist(makeSource('Cedar Office'), '2027-01'))
 
   const view = render(<App />)
-  const november = within(await screen.findByRole('article', { name: 'Atelier Demo 2026-11' }))
+  const november = within(await screen.findByRole('article', { name: 'Atelier Demo November 2026' }))
   fireEvent.click(november.getByText('Duplicate checklist'))
   fireEvent.change(november.getByLabelText('New month'), { target: { value: '2027-01' } })
   fireEvent.click(november.getByRole('button', { name: 'Duplicate to month' }))
 
-  const january = within(await screen.findByRole('article', { name: 'Atelier Demo 2027-01' }))
+  const january = within(await screen.findByRole('article', { name: 'Atelier Demo January 2027' }))
   expect(january.getByText('2 outstanding')).toBeTruthy()
   expect(november.getByText('1 outstanding')).toBeTruthy()
   const copy = await findChecklist(source.clientAlias, '2027-01')
@@ -50,8 +50,8 @@ it('copies into the selected month with fresh items and preserves prior history 
 
   view.unmount()
   render(<App />)
-  const reloadedOriginal = within(await screen.findByRole('article', { name: 'Atelier Demo 2026-11' }))
-  const reloadedCopy = within(screen.getByRole('article', { name: 'Atelier Demo 2027-01' }))
+  const reloadedOriginal = within(await screen.findByRole('article', { name: 'Atelier Demo November 2026' }))
+  const reloadedCopy = within(screen.getByRole('article', { name: 'Atelier Demo January 2027' }))
   expect(reloadedOriginal.getByRole('button', { name: 'Undo receipt for Receipts' })).toBeTruthy()
   expect(reloadedCopy.getAllByRole('button', { name: /Mark .* received/ })).toHaveLength(2)
 })
@@ -62,7 +62,7 @@ it('prevents duplicate months and links to the existing checklist without overwr
   existing.items[0].receivedAt = '2026-12-03T12:00:00.000Z'
   await saveChecklist(source)
   render(<App />)
-  const november = within(await screen.findByRole('article', { name: 'Atelier Demo 2026-11' }))
+  const november = within(await screen.findByRole('article', { name: 'Atelier Demo November 2026' }))
   // A different tab can create the target after this view loads.
   await saveChecklist(existing)
 
@@ -72,8 +72,8 @@ it('prevents duplicate months and links to the existing checklist without overwr
 
   expect((await november.findByRole('alert')).textContent).toBe('A checklist already exists for 2026-12.')
   const link = await november.findByRole('link', { name: 'Open existing checklist' })
-  const december = within(screen.getByRole('article', { name: 'Atelier Demo 2026-12' }))
-  expect(link.getAttribute('href')).toBe(`#${december.getByRole('heading').id}`)
+  const december = within(screen.getByRole('article', { name: 'Atelier Demo December 2026' }))
+  expect(link.getAttribute('href')).toBe(`#${december.getByRole('heading', { level: 3 }).id}`)
   expect(await loadChecklists()).toHaveLength(2)
   expect(await findChecklist(source.clientAlias, '2026-12')).toEqual(existing)
 })

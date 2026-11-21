@@ -3,11 +3,16 @@
 @theme {
   --color-surface: #f6f8f8;
   --color-line: #dbe3e1;
+  --color-control-line: #7c918a;
   --color-muted: #52625f;
   --color-ink: #192825;
   --color-brand-50: #e9f4f0;
   --color-brand-700: #24604f;
   --color-brand-900: #143e34;
+  --color-warning: #fef3c7;
+  --color-warning-ink: #78350f;
+  --color-demo: #eef2ff;
+  --color-demo-ink: #3730a3;
 }
 
 @layer base {
@@ -15,7 +20,7 @@
     @apply bg-surface text-ink antialiased;
   }
 
-  :is(a, button, input, select):focus-visible {
+  :is(a, button, input, select, textarea, summary, [tabindex="-1"]):focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-700;
   }
 }
@@ -30,12 +35,36 @@
   }
 
   .field-control {
-    @apply h-10 w-full min-w-0 rounded-md border border-line bg-white px-3 text-sm text-ink
+    @apply h-10 w-full min-w-0 rounded-md border border-control-line bg-white px-3 text-sm text-ink
       placeholder:text-muted disabled:cursor-wait disabled:opacity-65;
   }
 
   .button {
     @apply inline-flex min-h-10 items-center gap-2 rounded-md px-3.5 py-2 text-sm font-semibold
       transition-colors enabled:cursor-pointer disabled:cursor-wait disabled:opacity-65;
+  }
+
+  .button-primary {
+    @apply border border-transparent bg-brand-900 text-white not-disabled:hover:bg-brand-700;
+  }
+
+  .button-secondary {
+    @apply border border-control-line bg-white text-brand-900 not-disabled:hover:bg-brand-50;
+  }
+
+  .status-badge {
+    @apply inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold;
+  }
+
+  .status-outstanding {
+    @apply bg-warning text-warning-ink;
+  }
+
+  .status-received {
+    @apply bg-brand-50 text-brand-900;
+  }
+
+  .mode-demo {
+    @apply bg-demo text-demo-ink;
   }
 }
